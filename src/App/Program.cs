@@ -1,4 +1,5 @@
 ﻿using System.CommandLine;
+using App;
 
 var filepath1 = new Argument<FileInfo>("filepath1")
 {
@@ -26,11 +27,14 @@ rootCommand.SetAction(parseResult =>
 {
     var file1 = parseResult.GetRequiredValue(filepath1);
     var file2 = parseResult.GetRequiredValue(filepath2);
-    var formatValue = parseResult.GetValue(formatOption);
+    var formatString = parseResult.GetValue(formatOption);
+    if (!Enum.TryParse<DiffFormat>(formatString, out var formatValue))
+    {
+        return 1;
+    }
 
-    Console.WriteLine(file1);
-    Console.WriteLine(file2);
-    Console.WriteLine(formatValue);
+    var diff = Differ.Generate(file1, file2, formatValue);
+    Console.WriteLine(diff);
 
     return 0;
 });
