@@ -1,6 +1,8 @@
 ﻿using System.CommandLine;
 using App;
 
+const string defaultFormat = "stylish";
+
 var filepath1 = new Argument<FileInfo>("filepath1")
 {
     Description = "path to the first file"
@@ -14,7 +16,7 @@ var filepath2 = new Argument<FileInfo>("filepath2")
 var formatOption = new Option<string>("--format", "-f")
 {
     Description = "output format",
-    DefaultValueFactory = _ => "stylish"
+    DefaultValueFactory = _ => defaultFormat
 };
 
 RootCommand rootCommand = new("Compares two dependency snapshots and shows what changed.")
@@ -27,13 +29,9 @@ rootCommand.SetAction(parseResult =>
 {
     var file1 = parseResult.GetRequiredValue(filepath1);
     var file2 = parseResult.GetRequiredValue(filepath2);
-    var formatString = parseResult.GetValue(formatOption);
-    if (!Enum.TryParse<DiffFormat>(formatString, ignoreCase: true, out var formatValue))
-    {
-        return 1;
-    }
+    var format = parseResult.GetValue(formatOption) ?? defaultFormat;
 
-    var diff = Differ.Generate(file1, file2, formatValue);
+    var diff = Differ.Generate(file1, file2, format);
     Console.WriteLine(diff);
 
     return 0;
