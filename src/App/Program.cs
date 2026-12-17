@@ -28,7 +28,7 @@ rootCommand.SetAction(parseResult =>
     var file1 = parseResult.GetRequiredValue(filepath1);
     var file2 = parseResult.GetRequiredValue(filepath2);
     var formatString = parseResult.GetValue(formatOption);
-    if (!Enum.TryParse<DiffFormat>(formatString, out var formatValue))
+    if (!Enum.TryParse<DiffFormat>(formatString, ignoreCase: true, out var formatValue))
     {
         return 1;
     }
