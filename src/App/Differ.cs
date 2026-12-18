@@ -6,7 +6,11 @@ namespace App;
 
 public static class Differ
 {
-    public static string Generate(FileInfo filePath1, FileInfo filePath2, string format)
+    public static string Generate(
+        string filePath1,
+        string filePath2,
+        string format = Constants.DiffDefaultFormat
+    )
     {
         var content1 = GetData(filePath1);
         var content2 = GetData(filePath2);
@@ -41,10 +45,11 @@ public static class Differ
 
     private static IDictionary<string, NodeDiff> Compare(
         Dictionary<string, string> left,
-        Dictionary<string, string> right)
+        Dictionary<string, string> right
+    )
     {
-        return left.Keys
-            .Union(right.Keys, StringComparer.Ordinal)
+        return left
+            .Keys.Union(right.Keys, StringComparer.Ordinal)
             .Select(key =>
             {
                 var leftContains = left.TryGetValue(key, out var valueLeft);
@@ -54,7 +59,7 @@ public static class Differ
                 {
                     Status = DiffStatus.NotChanged,
                     Left = valueLeft,
-                    Right = valueRight
+                    Right = valueRight,
                 };
                 if (leftContains && !rightContains)
                 {
@@ -74,10 +79,12 @@ public static class Differ
             .ToImmutableSortedDictionary(StringComparer.Ordinal, null);
     }
 
-    private static Dictionary<string, string> GetData(FileInfo fileInfo)
+    private static Dictionary<string, string> GetData(string filepath)
     {
+        var fileInfo = new FileInfo(filepath);
         var jsonString = ReadFile(fileInfo);
-        return JsonSerializer.Deserialize<Dictionary<string, string>>(jsonString) ?? new Dictionary<string, string>();
+        return JsonSerializer.Deserialize<Dictionary<string, string>>(jsonString)
+            ?? new Dictionary<string, string>();
     }
 
     private static string ReadFile(FileInfo fileInfo)
@@ -97,6 +104,6 @@ public static class Differ
         NotChanged,
         Added,
         Removed,
-        Changed
+        Changed,
     }
 }

@@ -1,0 +1,20 @@
+name: .NET CI
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+          dotnet-quality: ga
+      - run: make setup
+      - run: make build
+      - run: make lint
+      - run: make test

@@ -1,6 +1,7 @@
 # Отчёт об обновлении зависимостей (C#)
 
 [![hexlet-check](https://github.com/AdalyatNazirov/test-program-please-ignore-csharp-project-433/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/AdalyatNazirov/test-program-please-ignore-csharp-project-433/actions)
+[![.NET CI](https://github.com/AdalyatNazirov/test-program-please-ignore-csharp-project-433/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/AdalyatNazirov/test-program-please-ignore-csharp-project-433/actions/workflows/ci.yml)
 
 Консольная утилита на C#, которая сравнивает два снимка NuGet-зависимостей в JSON или XML (Directory.Packages.props) и показывает, какие пакеты добавлены, удалены, обновлены или понижены, с видом обновления major, minor или patch. Отчёт выводится в форматах stylish, plain и json. Вы отделяете вычисление изменений от вывода, приводите оба формата к одному представлению и с середины проекта пишете тесты до кода. Сборка, тесты и проверка стиля идут в GitHub Actions.
 
